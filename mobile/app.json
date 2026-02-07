@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "IronPlay",
+    "slug": "ironplay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "ironplay",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0f2319"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ironplay.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "IronPlay needs camera access to track your movement during workouts",
+        "NSMicrophoneUsageDescription": "IronPlay needs microphone access for voice cues"
+      }
+    },
+    "android": {
+      "package": "com.ironplay.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": []
+  }
+}

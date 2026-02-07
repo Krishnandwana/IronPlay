@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exercise Calibration Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e677",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0f2319",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #00e6771a 1px, transparent 1px), linear-gradient(to bottom, #00e6771a 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for HUD elements */
+        .hud-corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00e677;
+            opacity: 0.7;
+        }
+        .hud-tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 16px 0 0 0; }
+        .hud-tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0; }
+        .hud-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 16px; }
+        .hud-br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 16px 0; }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 230, 119, 0.5);
+            box-shadow: 0 0 10px #00e677;
+            animation: scan 3s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .breathing-outline {
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.3; transform: scale(0.98); }
+            50% { opacity: 0.6; transform: scale(1.02); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-hidden h-screen w-full select-none">
+<div class="relative h-full w-full flex flex-col">
+<!-- Live Camera Viewport (Simulated) -->
+<div class="absolute inset-0 z-0 bg-cover bg-center overflow-hidden bg-zinc-900" data-alt="Athletic person standing in a dimly lit modern gym looking at camera" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBDLV3BHK6zZh-jGw9IwFOg8SwZ5LNygpajy_NOUYVUD3MGOXLE43w-HjCX_kBdjuIlx673KcPIlMkh7VgSVeJkmiilHV4jyTJMRCqaG49_WY5j9zZHlz5aeHD_d02ymka4z0ggMj_MCHLOBUiLJmVv89XlsacICeWfWsDk7BYuhC7AUlGujbT0il1yWg6vBDRRnxqa9SBHWcMylbYNVDPM_lOASGEj27jLcWsFCD_3uPxyhCBAPzxzrVk_yR-D38IgaT_yGHXqWaB');">
+<!-- Dark overlay for readability -->
+<div class="absolute inset-0 bg-background-dark/80 backdrop-blur-[2px]"></div>
+<!-- Grid overlay for tech feel -->
+<div class="absolute inset-0 bg-grid-pattern bg-[length:40px_40px] opacity-10"></div>
+<!-- Scan line effect -->
+<div class="scan-line pointer-events-none"></div>
+<!-- Ghost Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 mt-16">
+<!-- Human Silhouette SVG -->
+<svg class="h-[75%] w-auto opacity-40 text-primary breathing-outline drop-shadow-[0_0_15px_rgba(0,230,119,0.5)]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 200 400">
+<!-- Head -->
+<circle cx="100" cy="50" r="25"></circle>
+<!-- Body -->
+<path d="M100 75 L100 200 M100 200 L60 380 M100 200 L140 380 M75 75 L25 100 M125 75 L175 100"></path>
+<!-- Joints/Markers -->
+<circle class="animate-pulse" cx="100" cy="75" fill="currentColor" r="3"></circle>
+<circle class="animate-pulse" cx="100" cy="200" fill="currentColor" r="3"></circle>
+<circle class="animate-pulse" cx="60" cy="380" fill="currentColor" r="3"></circle>
+<circle class="animate-pulse" cx="140" cy="380" fill="currentColor" r="3"></circle>
+<circle class="animate-pulse" cx="25" cy="100" fill="currentColor" r="3"></circle>
+<circle class="animate-pulse" cx="175" cy="100" fill="currentColor" r="3"></circle>
+</svg>
+</div>
+<!-- Calibration Ring (Center Chest) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8 z-0">
+<div class="w-16 h-16 border-2 border-primary/30 rounded-full flex items-center justify-center animate-[spin_4s_linear_infinite]">
+<div class="w-12 h-12 border-t-2 border-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Top Bar (HUD) -->
+<div class="relative z-20 flex items-center justify-between p-4 pt-12 bg-gradient-to-b from-background-dark/90 to-transparent">
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<div class="text-[10px] tracking-[0.2em] text-primary font-bold uppercase mb-1">System Calibration</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<span class="text-xs font-medium text-white tracking-widest">LIVE FEED</span>
+</div>
+</div>
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- Instructional Overlay & Central Feedback -->
+<div class="relative z-10 flex-1 flex flex-col items-center justify-center pointer-events-none">
+<!-- Dynamic Floating Prompt Left -->
+<div class="absolute left-6 top-1/3 flex items-center gap-2">
+<div class="w-1 h-12 bg-primary/50 rounded-full"></div>
+<div class="flex flex-col">
+<span class="text-xs text-primary/80 uppercase tracking-widest">Distance</span>
+<span class="text-lg font-bold text-white drop-shadow-md">STEP BACK</span>
+</div>
+</div>
+<!-- Dynamic Floating Prompt Right -->
+<div class="absolute right-6 top-1/4 flex items-center flex-row-reverse gap-2 text-right">
+<span class="material-symbols-outlined text-primary text-3xl animate-pulse">visibility</span>
+<div class="flex flex-col">
+<span class="text-xs text-primary/80 uppercase tracking-widest">Sensor</span>
+<span class="text-lg font-bold text-white drop-shadow-md">FACE CAM</span>
+</div>
+</div>
+</div>
+<!-- Bottom Controls & Status (HUD) -->
+<div class="relative z-20 pb-8 px-6 pt-20 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent">
+<!-- Main Instruction Card -->
+<div class="relative w-full max-w-md mx-auto">
+<!-- Decorative HUD corners -->
+<div class="hud-corner hud-tl"></div>
+<div class="hud-corner hud-tr"></div>
+<div class="hud-corner hud-bl"></div>
+<div class="hud-corner hud-br"></div>
+<div class="bg-black/60 backdrop-blur-xl border border-white/10 p-6 rounded-2xl flex flex-col items-center gap-4 shadow-2xl shadow-primary/5">
+<h2 class="text-2xl font-bold text-white text-center tracking-tight leading-none">
+                        ALIGN BODY <br/><span class="text-primary">WITH GUIDE</span>
+</h2>
+<!-- Status Indicator -->
+<div class="flex items-center gap-3 w-full">
+<span class="material-symbols-outlined text-primary animate-spin">sync</span>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-xs font-medium text-white/80 uppercase tracking-wider">Detecting posture...</span>
+<span class="text-xs font-bold text-primary">45%</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary shadow-[0_0_10px_#00e677] rounded-full transition-all duration-300 ease-out" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<p class="text-center text-sm text-primary/80 font-medium animate-pulse">HOLD STILL FOR SCAN</p>
+</div>
+</div>
+<!-- Lighting Warning (Conditional) -->
+<div class="mt-6 flex justify-center">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-500">
+<span class="material-symbols-outlined text-sm">light_mode</span>
+<span class="text-xs font-bold uppercase tracking-wide">Low Light Detected</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

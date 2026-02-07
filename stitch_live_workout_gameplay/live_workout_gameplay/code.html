@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Workout Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e677",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0f2319",
+                        "hud-black": "rgba(15, 35, 25, 0.85)", // Custom transparent dark for HUD
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>/* Custom styles for elements difficult to achieve with just utility classes */
+.glass-panel {
+    background: rgba(15, 35, 25, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 230, 119, 0.2)
+    }
+.skeleton-line {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.3);
+    width: 4px;
+    transform-origin: top center;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 230, 119, 0.5)
+    }
+.joint-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: #00e677;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #00e677, inset 0 0 4px #fff;
+    z-index: 10
+    }
+.joint-dot.active {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 3px solid #00e677
+    }
+.hud-text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8)
+    }
+.glow-text {
+    text-shadow: 0 0 10px rgba(0, 230, 119, 0.6)
+    }
+/* Simulated AR Camera Feed */
+.camera-feed {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDbGt-ZC_H3jPcQYHHfPPq-XXrdy_RiGJ1BOmaQms6n9NdqCL4xf1lUER54v42uSnGG-O_--F7iWDiGs8i0po94bv4IqvBseBNZSsK7NbL0UZMwn2Z7bTj-44vIHcxTthUETXqgNuhI9VTQbc8_D2BD4wzyKWY4qGJXPiN2cPDBVQQZQdtjAxXJC7lib8r0nd0QyvRGhLSEApHwSSDHu74Uzc1jX91Lq92WXlz6NudopXPEJyQ3DmpueD6RcXy6Jk3OjoIsJ6HTWtcT);
+    background-size: cover;
+    background-position: center
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-dark text-white h-screen w-full overflow-hidden relative select-none">
+<!-- Background Camera Layer -->
+<div class="absolute inset-0 camera-feed z-0" data-alt="Athletic man doing bicep curls in a gym environment with moody lighting">
+<!-- Dark overlay for readability -->
+<div class="absolute inset-0 bg-background-dark/30"></div>
+</div>
+<!-- AR Skeleton Layer (Simulated) -->
+<div class="absolute inset-0 z-10 pointer-events-none opacity-80">
+<!-- Simplified Skeleton Structure -->
+<!-- Head -->
+<div class="joint-dot" style="top: 25%; left: 50%;"></div>
+<!-- Neck to Shoulders -->
+<div class="skeleton-line" style="top: 25%; left: 50%; height: 60px; transform: translateX(-2px);"></div>
+<!-- Shoulders -->
+<div class="joint-dot" style="top: 32%; left: 42%;"></div>
+<div class="joint-dot" style="top: 32%; left: 58%;"></div>
+<div class="skeleton-line" style="top: 32%; left: 42%; width: 60px; height: 3px; transform: rotate(0deg);"></div> <!-- Shoulder connection -->
+<!-- Left Arm -->
+<div class="skeleton-line" style="top: 32%; left: 42%; height: 90px; transform: rotate(15deg);"></div>
+<div class="joint-dot" style="top: 45%; left: 39%;"></div> <!-- Elbow -->
+<div class="skeleton-line" style="top: 45%; left: 39%; height: 80px; transform: rotate(-80deg); background-color: #00e677; box-shadow: 0 0 15px #00e677;"></div> <!-- Forearm (Active Curl) -->
+<div class="joint-dot active" style="top: 40%; left: 52%;"></div> <!-- Hand -->
+<!-- Right Arm -->
+<div class="skeleton-line" style="top: 32%; left: 58%; height: 90px; transform: rotate(-15deg);"></div>
+<div class="joint-dot" style="top: 45%; left: 61%;"></div> <!-- Elbow -->
+<div class="skeleton-line" style="top: 45%; left: 61%; height: 80px; transform: rotate(10deg);"></div> <!-- Forearm -->
+<div class="joint-dot" style="top: 56%; left: 63%;"></div> <!-- Hand -->
+<!-- Torso -->
+<div class="skeleton-line" style="top: 32%; left: 50%; height: 150px; transform: translateX(-2px);"></div>
+<div class="joint-dot" style="top: 55%; left: 50%;"></div> <!-- Hips -->
+</div>
+<!-- AR Floating Feedback (Toasts) -->
+<div class="absolute top-[35%] left-[55%] z-20 animate-pulse-fast">
+<div class="bg-primary/20 backdrop-blur-md border border-primary text-primary px-4 py-1 rounded-full text-sm font-bold tracking-widest glow-text">
+            GOOD REP
+        </div>
+</div>
+<div class="absolute top-[30%] left-[60%] z-20 opacity-0 animate-[ping_1s_ease-out_infinite]">
+<span class="text-primary font-bold text-2xl">+50 XP</span>
+</div>
+<!-- UI HUD Layer -->
+<div class="absolute inset-0 z-30 flex flex-col justify-between p-4 sm:p-6 pointer-events-none">
+<!-- Header HUD -->
+<div class="flex justify-between items-start w-full">
+<!-- Score & Streak -->
+<div class="glass-panel rounded-xl p-3 flex flex-col gap-1 pointer-events-auto min-w-[100px]">
+<span class="text-xs text-gray-300 tracking-wider uppercase opacity-80">Score</span>
+<span class="text-2xl font-bold text-white tabular-nums glow-text">2,450</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-icons text-primary text-[14px]">local_fire_department</span>
+<span class="text-xs text-primary font-bold">x12 Streak</span>
+</div>
+</div>
+<!-- Active Exercise Pill -->
+<div class="glass-panel rounded-full px-6 py-3 flex items-center gap-3 border-primary/50 shadow-[0_0_20px_rgba(0,230,119,0.2)]">
+<span class="material-icons text-primary animate-pulse">fitness_center</span>
+<span class="text-lg font-bold tracking-wide uppercase text-white">Bicep Curls</span>
+</div>
+<!-- Timer / Settings -->
+<div class="glass-panel rounded-full p-3 pointer-events-auto h-12 w-12 flex items-center justify-center">
+<span class="material-icons text-white">pause</span>
+</div>
+</div>
+<!-- Center Space (Empty for AR view) -->
+<div class="flex-grow"></div>
+<!-- Bottom HUD Controls -->
+<div class="w-full flex flex-col gap-4 items-center">
+<!-- Form Indicator Bar -->
+<div class="w-full max-w-sm relative">
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest mb-2 px-1 text-gray-300 hud-text-shadow">
+<span>Poor</span>
+<span class="text-primary glow-text">Perfect</span>
+<span>Over</span>
+</div>
+<!-- Track -->
+<div class="h-3 w-full bg-black/40 rounded-full backdrop-blur-sm overflow-hidden border border-white/10 relative">
+<!-- Gradient Zones -->
+<div class="absolute inset-0 bg-gradient-to-r from-red-500/50 via-yellow-500/50 via-primary/80 to-red-500/50"></div>
+<!-- Moving Indicator Needle (Simulated) -->
+<div class="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_10px_white] left-[65%] transition-all duration-300"></div>
+</div>
+<p class="text-center text-xs mt-2 text-primary font-medium tracking-wide">ELBOWS STABLE</p>
+</div>
+<!-- Main Stats Row -->
+<div class="flex items-end justify-between w-full max-w-md gap-4">
+<!-- Left: Calorie Burn (Secondary) -->
+<div class="glass-panel rounded-2xl p-4 flex-1 flex flex-col items-center justify-center h-24">
+<span class="text-xs text-gray-400 uppercase tracking-wider mb-1">Kcal</span>
+<span class="text-xl font-bold font-display">145</span>
+</div>
+<!-- Center: Rep Counter (Primary) -->
+<div class="relative group">
+<!-- Glow effect behind -->
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full"></div>
+<div class="glass-panel relative rounded-[2.5rem] w-32 h-32 flex flex-col items-center justify-center border-2 border-primary/40 shadow-[0_0_30px_rgba(0,230,119,0.15)]">
+<span class="text-xs text-primary uppercase font-bold tracking-[0.2em] mb-1">Reps</span>
+<span class="text-6xl font-bold text-white tracking-tighter hud-text-shadow leading-none">12</span>
+<div class="h-1 w-12 bg-gray-600 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<span class="text-xs text-gray-400 mt-1">/ 15</span>
+</div>
+</div>
+<!-- Right: BPM (Secondary) -->
+<div class="glass-panel rounded-2xl p-4 flex-1 flex flex-col items-center justify-center h-24">
+<span class="text-xs text-gray-400 uppercase tracking-wider mb-1">BPM</span>
+<div class="flex items-center gap-1">
+<span class="material-icons text-red-500 text-sm animate-pulse">favorite</span>
+<span class="text-xl font-bold font-display">128</span>
+</div>
+</div>
+</div>
+<!-- End Workout Button (Small text link for accidental press prevention) -->
+<div class="mt-4 pointer-events-auto pb-4">
+<button class="text-xs font-bold text-red-400 hover:text-red-300 uppercase tracking-widest py-2 px-4 rounded-full bg-red-900/20 border border-red-500/30 backdrop-blur-sm transition-colors">
+                    End Workout
+                </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workout Summary Score</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e677",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0f2319",
+                        "cyber-dark": "#050a08",
+                        "cyber-panel": "#142920",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        "neon": "0 0 10px rgba(0, 230, 119, 0.5), 0 0 20px rgba(0, 230, 119, 0.3)",
+                        "inner-glow": "inset 0 0 20px rgba(0, 230, 119, 0.1)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for badges */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .bg-grid-pattern {
+            background-image: linear-gradient(rgba(0, 230, 119, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 230, 119, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-black h-screen overflow-hidden flex flex-col">
+<!-- Background Effects -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-96 bg-primary/10 blur-[100px] rounded-full"></div>
+</div>
+<!-- Main Container -->
+<div class="relative z-10 flex flex-col h-full w-full max-w-md mx-auto bg-transparent overflow-y-auto no-scrollbar pb-24">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4 pt-12 sticky top-0 z-20 backdrop-blur-sm">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-cyber-panel/50 border border-primary/20 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-xs font-bold tracking-[0.2em] text-primary/80 uppercase">Session Complete</h2>
+<div class="h-0.5 w-8 bg-primary mt-1 shadow-[0_0_8px_rgba(0,230,119,0.8)]"></div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-cyber-panel/50 border border-primary/20 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</header>
+<!-- Hero Score -->
+<section class="flex flex-col items-center justify-center pt-4 pb-8 relative">
+<!-- Circular Progress / Score -->
+<div class="relative w-64 h-64 flex items-center justify-center mb-6">
+<!-- Outer decorative ring -->
+<div class="absolute inset-0 rounded-full border border-primary/10 border-dashed animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-4 rounded-full border border-primary/5"></div>
+<!-- SVG Progress Circle -->
+<svg class="w-full h-full -rotate-90 transform drop-shadow-[0_0_15px_rgba(0,230,119,0.3)]">
+<circle class="text-white/10" cx="128" cy="128" fill="transparent" r="100" stroke="currentColor" stroke-width="2"></circle>
+<circle class="text-primary" cx="128" cy="128" fill="transparent" r="100" stroke="currentColor" stroke-dasharray="628" stroke-dashoffset="12" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Center Content -->
+<div class="absolute flex flex-col items-center justify-center z-10">
+<span class="text-primary/60 text-xs tracking-[0.2em] font-medium mb-1">SCORE</span>
+<h1 class="text-7xl font-bold text-white tracking-tighter drop-shadow-lg leading-none">98</h1>
+<div class="mt-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold tracking-widest uppercase shadow-[0_0_10px_rgba(0,230,119,0.2)]">
+                        Excellent
+                    </div>
+</div>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="px-6 mb-8">
+<div class="grid grid-cols-2 gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-cyber-panel/40 backdrop-blur-md border border-white/5 rounded-2xl p-4 flex flex-col items-start gap-1 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-primary/10"></div>
+<div class="flex items-center gap-2 mb-2 text-primary/70">
+<span class="material-symbols-outlined text-lg">fitness_center</span>
+<span class="text-[10px] uppercase tracking-widest font-semibold">Reps</span>
+</div>
+<p class="text-3xl font-bold text-white tracking-tight">45</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[80%] shadow-[0_0_8px_rgba(0,230,119,0.5)]"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-cyber-panel/40 backdrop-blur-md border border-white/5 rounded-2xl p-4 flex flex-col items-start gap-1 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-primary/10"></div>
+<div class="flex items-center gap-2 mb-2 text-primary/70">
+<span class="material-symbols-outlined text-lg">target</span>
+<span class="text-[10px] uppercase tracking-widest font-semibold">Accuracy</span>
+</div>
+<p class="text-3xl font-bold text-white tracking-tight">94<span class="text-lg text-white/50 align-top">%</span></p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[94%] shadow-[0_0_8px_rgba(0,230,119,0.5)]"></div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-cyber-panel/40 backdrop-blur-md border border-white/5 rounded-2xl p-4 flex flex-col items-start gap-1 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-primary/10"></div>
+<div class="flex items-center gap-2 mb-2 text-primary/70">
+<span class="material-symbols-outlined text-lg">local_fire_department</span>
+<span class="text-[10px] uppercase tracking-widest font-semibold">Kcal</span>
+</div>
+<p class="text-3xl font-bold text-white tracking-tight">320</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-[65%] shadow-[0_0_8px_rgba(0,230,119,0.5)]"></div>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-cyber-panel/40 backdrop-blur-md border border-white/5 rounded-2xl p-4 flex flex-col items-start gap-1 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-primary/10"></div>
+<div class="flex items-center gap-2 mb-2 text-primary/70">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span class="text-[10px] uppercase tracking-widest font-semibold">Streak</span>
+</div>
+<p class="text-3xl font-bold text-white tracking-tight">12x</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-full shadow-[0_0_8px_rgba(0,230,119,0.5)]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievements -->
+<section class="px-6 pb-24">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-bold text-white/80 uppercase tracking-widest">Achievements Unlocked</h3>
+<span class="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">+3 New</span>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
+<!-- Achievement 1 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-24">
+<div class="w-20 h-20 rounded-xl bg-gradient-to-br from-cyber-panel to-black border border-primary/40 relative flex items-center justify-center shadow-neon group cursor-pointer hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-primary/5 blur-xl"></div>
+<span class="material-symbols-outlined text-3xl text-primary relative z-10 group-hover:scale-110 transition-transform">gps_fixed</span>
+<!-- Hexagon border effect (CSS clip-path simulation via border radius for simplicity) -->
+</div>
+<p class="text-[10px] text-center font-medium text-primary/90 tracking-wide uppercase leading-tight">Precision Master</p>
+</div>
+<!-- Achievement 2 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-24">
+<div class="w-20 h-20 rounded-xl bg-gradient-to-br from-cyber-panel to-black border border-primary/40 relative flex items-center justify-center shadow-[0_0_15px_rgba(255,100,0,0.15)] group cursor-pointer hover:border-orange-500 transition-colors">
+<!-- Different color tint for variety -->
+<div class="absolute inset-0 bg-orange-500/5 blur-xl"></div>
+<span class="material-symbols-outlined text-3xl text-orange-400 relative z-10 group-hover:scale-110 transition-transform">local_fire_department</span>
+</div>
+<p class="text-[10px] text-center font-medium text-white/70 tracking-wide uppercase leading-tight">Burner Elite</p>
+</div>
+<!-- Achievement 3 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-24">
+<div class="w-20 h-20 rounded-xl bg-gradient-to-br from-cyber-panel to-black border border-primary/40 relative flex items-center justify-center shadow-[0_0_15px_rgba(50,200,255,0.15)] group cursor-pointer hover:border-blue-400 transition-colors">
+<div class="absolute inset-0 bg-blue-500/5 blur-xl"></div>
+<span class="material-symbols-outlined text-3xl text-blue-400 relative z-10 group-hover:scale-110 transition-transform">psychology</span>
+</div>
+<p class="text-[10px] text-center font-medium text-white/70 tracking-wide uppercase leading-tight">Iron Will</p>
+</div>
+<!-- Achievement Locked Placeholder -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-24 opacity-50 grayscale">
+<div class="w-20 h-20 rounded-xl bg-cyber-panel border border-white/10 relative flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-white/20">lock</span>
+</div>
+<p class="text-[10px] text-center font-medium text-white/30 tracking-wide uppercase leading-tight">Locked</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Action Dock (Footer) -->
+<div class="fixed bottom-0 left-0 right-0 p-6 z-50 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent pt-10">
+<div class="max-w-md mx-auto grid grid-cols-4 gap-3 items-end">
+<!-- Secondary Action: Change Exercise -->
+<button class="col-span-1 h-14 rounded-2xl bg-cyber-panel border border-white/10 text-white/60 flex flex-col items-center justify-center gap-1 hover:bg-white/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl">cached</span>
+</button>
+<!-- Primary Action: Next Set -->
+<button class="col-span-2 h-16 rounded-full bg-primary text-background-dark font-bold text-lg tracking-wide uppercase shadow-neon flex items-center justify-center gap-2 hover:bg-[#33ff99] active:scale-95 transition-all relative overflow-hidden group">
+<span class="relative z-10">Next Set</span>
+<span class="material-symbols-outlined relative z-10">arrow_forward</span>
+<!-- Shiny effect -->
+<div class="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-[shine_1s_infinite]"></div>
+</button>
+<!-- Secondary Action: View Replay -->
+<button class="col-span-1 h-14 rounded-2xl bg-cyber-panel border border-white/10 text-white/60 flex flex-col items-center justify-center gap-1 hover:bg-white/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl">play_circle</span>
+</button>
+</div>
+</div>
+</body></html>

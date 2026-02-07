@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+data/
+checkpoints/
+*.pth
+*.pt
+*.onnx
+*.tflite
+logs/
+.vscode/
+.idea/

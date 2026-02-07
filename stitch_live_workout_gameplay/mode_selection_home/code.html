@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cyber Athlete Mode Selection</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e677",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0f2319",
+                        "card-dark": "#173627",
+                        "hud-dark": "#0A1811",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(0, 230, 119, 0.4)',
+                        'neon-intense': '0 0 25px rgba(0, 230, 119, 0.6)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        
+        /* Subtle particle effect animation */
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 0.6; }
+            100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+        }
+        
+        .particle {
+            position: absolute;
+            background: #00e677;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(#1c4f3a 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col relative overflow-hidden text-slate-900 dark:text-white">
+<!-- Background Elements -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-20 bg-grid-pattern [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+<!-- Floating Particles -->
+<div class="particle w-1 h-1 top-[10%] left-[20%] animate-[float_5s_ease-in-out_infinite]"></div>
+<div class="particle w-2 h-2 top-[30%] right-[15%] animate-[float_7s_ease-in-out_infinite_1s]"></div>
+<div class="particle w-1 h-1 bottom-[40%] left-[10%] animate-[float_6s_ease-in-out_infinite_2s]"></div>
+<div class="particle w-1.5 h-1.5 bottom-[20%] right-[30%] animate-[float_8s_ease-in-out_infinite_3s]"></div>
+<!-- Top HUD Bar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-background-light/90 dark:bg-hud-dark/90 backdrop-blur-md border-b border-white/10 dark:border-white/5 pb-2 pt-safe-top">
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex flex-col">
+<span class="text-[10px] text-primary uppercase tracking-widest font-bold">Player ID</span>
+<h2 class="text-lg font-bold leading-tight tracking-tight uppercase">CYBER_ATHLETE_01</h2>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center bg-card-dark rounded-full px-3 py-1 border border-primary/20">
+<span class="material-symbols-outlined text-orange-500 text-sm mr-1">local_fire_department</span>
+<span class="text-white text-xs font-bold tracking-wide">7 DAYS</span>
+</div>
+<div class="bg-primary text-background-dark px-3 py-1 rounded-full text-xs font-extrabold shadow-neon">
+                    LVL 12
+                </div>
+</div>
+</div>
+<!-- Quick Stats Scrolling Bar -->
+<div class="flex gap-3 px-4 py-1 overflow-x-auto no-scrollbar">
+<div class="flex shrink-0 items-center gap-2 text-xs text-white/60 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>SYSTEM ONLINE</span>
+</div>
+<div class="flex shrink-0 items-center gap-2 text-xs text-white/60 font-medium">
+<span class="text-primary">XP:</span> 4500/5000
+            </div>
+<div class="flex shrink-0 items-center gap-2 text-xs text-white/60 font-medium">
+<span class="text-primary">RANK:</span> GOLD II
+            </div>
+<div class="flex shrink-0 items-center gap-2 text-xs text-white/60 font-medium">
+<span class="text-primary">NEXT REWARD:</span> 250XP
+            </div>
+</div>
+</header>
+<!-- Main Content Area (Scrollable) -->
+<main class="flex-1 flex flex-col gap-4 p-4 pb-32 pt-28 z-10 overflow-y-auto w-full max-w-lg mx-auto">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-primary text-sm font-bold tracking-[0.2em] uppercase">Select Mission</h3>
+<span class="text-[10px] text-white/40 font-mono">V.2.0.4</span>
+</div>
+<!-- Card 1: Bicep Curls -->
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-card-dark border border-white/5 shadow-lg transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/90 z-10"></div>
+<!-- Glow effect on hover/focus -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/20 blur-[50px] rounded-full group-hover:bg-primary/30 transition-colors"></div>
+<div class="relative h-48 w-full z-0">
+<img alt="Bicep Curls Workout" class="h-full w-full object-cover opacity-60 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Silhouette of a muscular athlete lifting weights in a dark gym with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHn0F9MnDRSXvaX3M4qNDVSOs59jRSTkatsh0uoNxc7boTL_I-FNF_4Y6gN8UqunbsEq4NTgTPVw-YxlVmvLiajD5bee1zGG612TUsLpVHdMFI9fy_PzjKek_oNXAoSSypp5V1hw3C4zdn8ZYTqV0kda08NkvoZkZ58gd2v7XAUVvL_0mYERKgKyABqNyeiQUiHLiipLV6QtFGSyKp9CZrDAwRYkBST7dueYAb3Sv6E9oKU3q_xK_B_1PbgJN5nPzrCIBlVFJFV_FO"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 z-20 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white uppercase tracking-wider">Arms</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary uppercase tracking-wider">STR</span>
+</div>
+<h4 class="text-2xl font-bold text-white tracking-tight uppercase drop-shadow-md">Bicep Curls</h4>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-primary uppercase tracking-widest mb-0.5">Difficulty</span>
+<div class="flex text-primary text-xs tracking-widest">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 h-10 border border-primary/50 text-primary hover:bg-primary hover:text-background-dark font-bold text-sm tracking-widest uppercase rounded flex items-center justify-center gap-2 transition-colors">
+<span>Initialize</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Tricep Pushdowns -->
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-card-dark border border-white/5 shadow-lg transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/90 z-10"></div>
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/20 blur-[50px] rounded-full group-hover:bg-blue-500/30 transition-colors"></div>
+<div class="relative h-48 w-full z-0">
+<img alt="Tricep Pushdowns Workout" class="h-full w-full object-cover opacity-60 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Futuristic gym setting with ropes and machines, dark blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoXiZOs5W59TpKJDomFyfsTDq1yENuwHa2M5NaoTU_tR1BUMxh6YwCigKkzySVhRo3vTKgw2O0rHFWxEaKWRAmlAP1_S2UlgYZUruWO8KiwBIXMEVU0T-4XXyFJTsbWs08l_ADhWRZ9q848HER75LCMLzVvf5a-0a89qxzmS5tBQp9juaOu2bzNId4x4xFcAqaVUPnWweaYc2Gm3dsUyxwBN9UEe8m1i_WiNmxvmI11yZiGcAMhCeGy0LXNP8AAdi3FqlGdaK7gHQi"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 z-20 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white uppercase tracking-wider">Arms</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 uppercase tracking-wider">END</span>
+</div>
+<h4 class="text-2xl font-bold text-white tracking-tight uppercase drop-shadow-md">Tricep Pushdowns</h4>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-blue-400 uppercase tracking-widest mb-0.5">Difficulty</span>
+<div class="flex text-blue-400 text-xs tracking-widest">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 h-10 border border-blue-500/50 text-blue-400 hover:bg-blue-500 hover:text-background-dark font-bold text-sm tracking-widest uppercase rounded flex items-center justify-center gap-2 transition-colors">
+<span>Initialize</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Deadlift -->
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-card-dark border border-white/5 shadow-lg transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/90 z-10"></div>
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-red-500/20 blur-[50px] rounded-full group-hover:bg-red-500/30 transition-colors"></div>
+<div class="relative h-48 w-full z-0">
+<img alt="Deadlift Workout" class="h-full w-full object-cover opacity-60 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Heavy weight plates on a barbell in a moody crossfit gym" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpZ7dQUOeRN-tD5XXTact2Cu497GJnm8r977A2dViLMezPGuqqUuhQvq0aMylnkpoI1lfr7IHFS94g1SoB85aWErjFNghPeaVzkkWoUJwZ03qugwyh3jKMrBUS8p3VwmhJOB6pOHFnwvmOZuiknVWutwobVju32d4GDMsIMllCODpQ0P5RWJOQHa2FewPoi9rHgJFfTdDQ4iPw3xO6F_llSLnMCq-apUZE1n73HLATFIeXuNti2RxvU_2DmuuHNt97Uz9ih-kwL8Km"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 z-20 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white uppercase tracking-wider">Full Body</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-400 uppercase tracking-wider">PWR</span>
+</div>
+<h4 class="text-2xl font-bold text-white tracking-tight uppercase drop-shadow-md">Deadlift</h4>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-red-400 uppercase tracking-widest mb-0.5">Difficulty</span>
+<div class="flex text-red-400 text-xs tracking-widest">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 h-10 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-background-dark font-bold text-sm tracking-widest uppercase rounded flex items-center justify-center gap-2 transition-colors">
+<span>Initialize</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Bench Press -->
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-card-dark border border-white/5 shadow-lg transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/90 z-10"></div>
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/20 blur-[50px] rounded-full group-hover:bg-purple-500/30 transition-colors"></div>
+<div class="relative h-48 w-full z-0">
+<img alt="Bench Press Workout" class="h-full w-full object-cover opacity-60 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Person performing bench press in a dimly lit fitness studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpD1yYZQR9d4LOOn-BDJzohNHP2Lvg3WUbMPM226gSU9GaxF_wTP_wibmJz6th0-mz8OMvkgh6OmMGrBmNedfROaZSzTXiWtpHSCzK3xpOTEZPm4swLdSaHPO3IvW0d0s7O3YaeNQkKBHfjDd13cDN2MswDwEelrzyu3elusRfa73fdJYcE0m_tsvBMxKyV50u7LDN11V0qOXM9ZIChorkusl9q74nW_YPWxcTydb18hsCcuBXE8EkijdL5hCmdIEi68acselU2nCB"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 z-20 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white uppercase tracking-wider">Chest</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-400 uppercase tracking-wider">STR</span>
+</div>
+<h4 class="text-2xl font-bold text-white tracking-tight uppercase drop-shadow-md">Bench Press</h4>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-purple-400 uppercase tracking-widest mb-0.5">Difficulty</span>
+<div class="flex text-purple-400 text-xs tracking-widest">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm text-white/20">star</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 h-10 border border-purple-500/50 text-purple-400 hover:bg-purple-500 hover:text-background-dark font-bold text-sm tracking-widest uppercase rounded flex items-center justify-center gap-2 transition-colors">
+<span>Initialize</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Bottom CTA & Nav -->
+<div class="fixed bottom-0 left-0 right-0 z-50 p-4 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent">
+<div class="relative max-w-lg mx-auto flex flex-col items-center gap-4">
+<!-- Main CTA -->
+<button class="relative group w-full max-w-xs flex items-center justify-center h-14 bg-primary text-background-dark rounded-full shadow-neon hover:shadow-neon-intense transition-all duration-300 transform active:scale-95">
+<!-- Inner animated glow ring -->
+<span class="absolute inset-0 rounded-full border-2 border-white/30 animate-pulse"></span>
+<span class="material-symbols-outlined mr-2 text-2xl font-black">play_arrow</span>
+<span class="text-lg font-black tracking-widest uppercase">Start Workout</span>
+</button>
+<!-- Bottom Navigation Bar (Glassmorphism) -->
+<div class="w-full flex justify-between items-center px-6 py-3 bg-white/5 backdrop-blur-xl border border-white/5 rounded-2xl">
+<button class="flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">grid_view</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Modes</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">leaderboard</span>
+<span class="text-[10px] font-bold text-white/40 group-hover:text-white uppercase tracking-widest">Rank</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">person</span>
+<span class="text-[10px] font-bold text-white/40 group-hover:text-white uppercase tracking-widest">Profile</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">settings</span>
+<span class="text-[10px] font-bold text-white/40 group-hover:text-white uppercase tracking-widest">Config</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

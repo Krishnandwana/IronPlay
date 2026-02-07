@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mid-Workout Switcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e677",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0f2319",
+                        "hud-black": "#050b08",
+                        "hud-dark-green": "#0a1f16",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        "neon": "0 0 10px rgba(0, 230, 119, 0.5), 0 0 20px rgba(0, 230, 119, 0.3)",
+                        "neon-strong": "0 0 15px rgba(0, 230, 119, 0.7), 0 0 30px rgba(0, 230, 119, 0.4)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased selection:bg-primary selection:text-black overflow-hidden h-screen w-full relative">
+<!-- Background Pattern -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#00e677 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Main Container -->
+<div class="relative z-10 flex flex-col h-full w-full max-w-md mx-auto bg-transparent">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 backdrop-blur-sm text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-primary text-[10px] font-bold tracking-[0.2em] uppercase mb-1 opacity-80">Connected</span>
+<h2 class="text-white text-sm font-bold tracking-wider">AI PROTOCOL V.1</h2>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 backdrop-blur-sm text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center relative px-6">
+<!-- Intensity Graph / Visualization Background -->
+<div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+<!-- Abstract Circular HUD element -->
+<div class="w-64 h-64 border border-primary/30 rounded-full border-dashed animate-spin-slow" style="animation-duration: 20s;"></div>
+<div class="absolute w-80 h-80 border border-primary/10 rounded-full"></div>
+</div>
+<!-- Central Metrics -->
+<div class="relative z-10 flex flex-col items-center justify-center w-full mb-8">
+<div class="mb-2">
+<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase shadow-neon">Set 3/4</span>
+</div>
+<!-- Main Rep Counter -->
+<h1 class="text-white text-[120px] font-bold leading-none tracking-tighter shadow-black drop-shadow-lg">
+                    12
+                </h1>
+<!-- Exercise Name -->
+<h2 class="text-white text-2xl font-bold tracking-widest uppercase mt-[-10px] mb-8 text-center">
+                    Bicep Curls
+                </h2>
+<!-- Intensity Bar -->
+<div class="w-full max-w-[280px] flex flex-col gap-2">
+<div class="flex justify-between text-xs text-white/60 uppercase tracking-wider font-medium">
+<span>Intensity</span>
+<span class="text-primary">High</span>
+</div>
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden backdrop-blur-sm">
+<div class="h-full bg-primary w-[75%] shadow-neon rounded-full relative">
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-white/50 blur-[2px]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Stats Grid -->
+<div class="grid grid-cols-2 gap-4 w-full max-w-[340px] mt-4">
+<!-- Heart Rate -->
+<div class="bg-hud-dark-green border border-white/10 rounded-xl p-4 flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-2 mb-1 text-white/60">
+<span class="material-symbols-outlined text-[18px]">monitor_heart</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Heart Rate</span>
+</div>
+<span class="text-white text-2xl font-bold tracking-tight">145 <span class="text-sm font-normal text-white/40">BPM</span></span>
+</div>
+<!-- Time -->
+<div class="bg-hud-dark-green border border-white/10 rounded-xl p-4 flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-2 mb-1 text-white/60">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Elapsed</span>
+</div>
+<span class="text-white text-2xl font-bold tracking-tight">12:45</span>
+</div>
+</div>
+</main>
+<!-- Bottom Controls Area -->
+<footer class="p-6 pb-8 w-full flex flex-col gap-6 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<!-- Quick Actions -->
+<div class="flex justify-between items-center w-full px-4">
+<button class="size-12 rounded-full border border-white/20 bg-hud-dark-green text-white hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="h-12 px-8 rounded-full bg-primary text-background-dark font-bold text-lg tracking-wide shadow-neon-strong hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+                    RESUME
+                </button>
+<button class="size-12 rounded-full border border-white/20 bg-hud-dark-green text-white hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<!-- Exercise Switcher -->
+<div class="w-full">
+<div class="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/40 mb-3 px-2">
+<span>Quick Switch</span>
+<span>Swipe • Select</span>
+</div>
+<div class="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-2 overflow-hidden">
+<!-- Scrollable Container -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+<!-- Item 1: Active -->
+<button class="snap-center shrink-0 relative group flex-1 min-w-[80px]">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-md opacity-50"></div>
+<div class="relative flex flex-col items-center justify-center h-16 w-full rounded-full border-2 border-primary bg-hud-dark-green shadow-neon transition-all">
+<span class="material-symbols-outlined text-primary mb-0.5 text-[28px]">fitness_center</span>
+<span class="text-[9px] font-bold text-white uppercase tracking-wider">Curls</span>
+</div>
+</button>
+<!-- Item 2 -->
+<button class="snap-center shrink-0 group flex-1 min-w-[80px]">
+<div class="flex flex-col items-center justify-center h-16 w-full rounded-full border border-transparent hover:border-white/20 hover:bg-white/5 transition-all opacity-50 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white mb-0.5 text-[26px]">accessibility_new</span>
+<span class="text-[9px] font-medium text-white/80 uppercase tracking-wider">Push</span>
+</div>
+</button>
+<!-- Item 3 -->
+<button class="snap-center shrink-0 group flex-1 min-w-[80px]">
+<div class="flex flex-col items-center justify-center h-16 w-full rounded-full border border-transparent hover:border-white/20 hover:bg-white/5 transition-all opacity-50 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white mb-0.5 text-[26px]">monitor_weight</span>
+<span class="text-[9px] font-medium text-white/80 uppercase tracking-wider">Lift</span>
+</div>
+</button>
+<!-- Item 4 -->
+<button class="snap-center shrink-0 group flex-1 min-w-[80px]">
+<div class="flex flex-col items-center justify-center h-16 w-full rounded-full border border-transparent hover:border-white/20 hover:bg-white/5 transition-all opacity-50 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white mb-0.5 text-[26px]">airline_seat_flat</span>
+<span class="text-[9px] font-medium text-white/80 uppercase tracking-wider">Bench</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<!-- Decorative Elements -->
+<div class="fixed top-1/4 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-1/4 -left-20 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+</body></html>
